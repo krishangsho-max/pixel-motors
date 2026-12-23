@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Motors — AI Car Designs</title>
+<meta name="description" content="Pixel Motors posts AI-made car designs and concepts. Vote for which design we make next. All designs are AI-generated fan concepts, not real cars.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b0f14'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23ff7a1a' font-family='Arial' font-weight='bold'>P</text></svg>">
+<style>
+:root{--bg:#0b0f14;--card:#141b24;--ink:#f4f6f8;--muted:#9fb0c0;--accent:#ff7a1a;--accent2:#19c2c2;--line:#243040}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--accent2)}header{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:1180px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;letter-spacing:.5px;font-size:22px}.logo span{color:var(--accent)}
+.fb{background:var(--accent);color:#111;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:22px 18px 50px}
+.hero{padding:26px 0 10px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:0 0 12px}
+.hero p{color:var(--muted);font-size:18px;max-width:760px}
+.badge{display:inline-block;background:#2a1a0d;color:#ffb37a;border:1px solid #6b3a12;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}
+.body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.tag{color:var(--accent2);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+h2{margin:0;font-size:22px}.story{color:var(--muted);margin:0;line-height:1.45;flex:1}
+.ai{font-size:12px;color:#ffb37a;font-weight:700}
+button.vote{min-height:52px;border:0;border-radius:12px;background:var(--accent);color:#111;font-size:17px;font-weight:900;cursor:pointer;width:100%}
+button.vote[disabled]{opacity:.65;cursor:wait}button.vote.pick{background:var(--accent2)}
+.count{color:var(--muted);font-size:14px;min-height:20px}
+.top{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 18px;text-align:center;line-height:1.6}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;max-width:min(920px,94vw);padding:0}
+dialog img{width:100%;display:block}dialog .body{padding:18px}
+.close{float:right;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">PIXEL <span>MOTORS</span></div>
+<a class="fb" href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Follow on Facebook</a></div></header>
+<main>
+<section class="hero">
+<span class="badge">AI-generated fan concepts — not real cars</span>
+<h1>Which design should we make next?</h1>
+<p>Pixel Motors posts only AI-made car designs and concepts. Pick your favourite below — the winner becomes our next design on the Facebook Page. One vote per visitor, and you can switch your vote any time.</p>
+</section>
+<section class="grid" id="grid" aria-live="polite"></section>
+<section class="top" id="top" hidden><h2>Top picks so far</h2><ol id="topList"></ol></section>
+</main>
+<footer>
+<p><strong>Pixel Motors</strong> · AI car designs, made with AI.</p>
+<p>Every design on this site is AI-generated. These are fan concepts, not real cars, and are not affiliated with any car brand. No official brand logos are used.</p>
+<p><a href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Pixel Motors on Facebook</a></p>
+</footer>
+<dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Close">×</button><img id="dlgImg" alt=""><div class="body"><div class="tag" id="dlgTag"></div><h2 id="dlgTitle"></h2><p class="story" id="dlgStory"></p><p class="ai">AI-generated — fan concept, not a real car. No official logos.</p><button class="vote" id="dlgVote">Make this next</button></div></dialog>
+<script>
+const DESIGNS=[
+{id:"suv-2050",title:"The 2050 Sports SUV",tag:"Future SUV",img:"images/suv-2050.webp",story:"What if a sports car brand built an SUV in 2050? Low, wide and electric, with a light bar instead of a grille."},
+{id:"muscle-2035",title:"Muscle, Reborn Electric",tag:"Classic Reborn",img:"images/muscle-2035.webp",story:"A 1960s muscle car brought back for 2035 — chrome and round headlights outside, silent electric power inside."},
+{id:"city-pickup",title:"The Tiny City Pickup",tag:"City Concept",img:"images/city-pickup.webp",story:"What if your city car could also carry everything? A small 2040 pickup made for tight streets and big weekends."},
+{id:"limo-2050",title:"The 2050 Golden Limo",tag:"Luxury Concept",img:"images/limo-2050.webp",story:"Old-school limousine drama, reimagined for 2050 — long, black and gold, with a glowing lounge inside."},
+{id:"night-drive",title:"Night Drive Classic",tag:"AI Video Still",img:"images/night-drive.webp",story:"From our AI night-drive video: a classic car, empty road and streetlights. Should the next design be a full night-drive series?"}
+];
+let counts={},yourPick=null,voted=false;
+const grid=document.getElementById('grid');
+function render(){
+ grid.innerHTML=DESIGNS.map(d=>`<article class="card">
+  <img src="${d.img}" alt="AI-generated concept: ${d.title}" loading="lazy" onclick="openDlg('${d.id}')">
+  <div class="body"><div class="tag">${d.tag}</div><h2>${d.title}</h2><p class="story">${d.story}</p>
+  <div class="ai">AI-generated · Fan concept · Not a real car</div>
+  <button class="vote ${yourPick===d.id?'pick':''}" onclick="vote('${d.id}')">${yourPick===d.id?'✓ Your pick':(yourPick?'Switch my vote':'Make this next')}</button>
+  <div class="count">${voted?((counts[d.id]||0)+' vote'+((counts[d.id]||0)===1?'':'s')):''}</div></div></article>`).join('');
+ const top=[...DESIGNS].sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0)).slice(0,3);
+ document.getElementById('top').hidden=!voted;
+ document.getElementById('topList').innerHTML=top.map(d=>`<li>${d.title} — ${counts[d.id]||0} votes</li>`).join('');
+}
+let current=null;
+function openDlg(id){current=DESIGNS.find(d=>d.id===id);dlgImg.src=current.img;dlgImg.alt='AI-generated concept: '+current.title;dlgTag.textContent=current.tag;dlgTitle.textContent=current.title;dlgStory.textContent=current.story;dlgVote.textContent=yourPick===id?'✓ Your pick':'Make this next';dlg.showModal();}
+dlgVote.onclick=()=>{if(current){vote(current.id);dlg.close();}};
+async function load(){try{const r=await fetch('/api/results');if(r.ok){const j=await r.json();counts=j.counts||{};yourPick=j.yourPick||null;voted=!!yourPick;}}catch(e){}render();}
+async function vote(id){
+ document.querySelectorAll('button.vote').forEach(b=>b.disabled=true);
+ try{const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({designId:id})});
+  if(!r.ok)throw new Error('vote failed');const j=await r.json();counts=j.counts||{};yourPick=j.yourPick;voted=true;
+ }catch(e){alert('Vote save nahi hua, dobara try karo.');}
+ render();
+}
+render();load();
+</script>
+</body>
+</html>
