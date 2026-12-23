@@ -1,92 +1,42 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixel Motors — AI Car Designs</title>
-<meta name="description" content="Pixel Motors posts AI-made car designs and concepts. Vote for which design we make next. All designs are AI-generated fan concepts, not real cars.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b0f14'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23ff7a1a' font-family='Arial' font-weight='bold'>P</text></svg>">
-<style>
-:root{--bg:#0b0f14;--card:#141b24;--ink:#f4f6f8;--muted:#9fb0c0;--accent:#ff7a1a;--accent2:#19c2c2;--line:#243040}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-a{color:var(--accent2)}header{position:sticky;top:0;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-.bar{max-width:1180px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:900;letter-spacing:.5px;font-size:22px}.logo span{color:var(--accent)}
-.fb{background:var(--accent);color:#111;padding:10px 14px;border-radius:999px;font-weight:800;text-decoration:none;white-space:nowrap}
-main{max-width:1180px;margin:auto;padding:22px 18px 50px}
-.hero{padding:26px 0 10px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:0 0 12px}
-.hero p{color:var(--muted);font-size:18px;max-width:760px}
-.badge{display:inline-block;background:#2a1a0d;color:#ffb37a;border:1px solid #6b3a12;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}
-.body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
-.tag{color:var(--accent2);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
-h2{margin:0;font-size:22px}.story{color:var(--muted);margin:0;line-height:1.45;flex:1}
-.ai{font-size:12px;color:#ffb37a;font-weight:700}
-button.vote{min-height:52px;border:0;border-radius:12px;background:var(--accent);color:#111;font-size:17px;font-weight:900;cursor:pointer;width:100%}
-button.vote[disabled]{opacity:.65;cursor:wait}button.vote.pick{background:var(--accent2)}
-.count{color:var(--muted);font-size:14px;min-height:20px}
-.top{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 18px;text-align:center;line-height:1.6}
-dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;max-width:min(920px,94vw);padding:0}
-dialog img{width:100%;display:block}dialog .body{padding:18px}
-.close{float:right;background:none;border:0;color:var(--ink);font-size:26px;cursor:pointer}
-</style>
-</head>
-<body>
-<header><div class="bar"><div class="logo">PIXEL <span>MOTORS</span></div>
-<a class="fb" href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Follow on Facebook</a></div></header>
-<main>
-<section class="hero">
-<span class="badge">AI-generated fan concepts — not real cars</span>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Car Designs | Pixel Motors</title><meta name="description" content="Pixel Motors AI car design gallery. Vote for which design we make next.">
+<meta name="vote-api" content="/api">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pixel Motors">
+<meta property="og:title" content="AI Car Designs | Pixel Motors"><meta property="og:description" content="Pixel Motors AI car design gallery. Vote for which design we make next.">
+<meta name="theme-color" content="#e85d04">
+<link rel="preload" href="assets/fonts/202dfbb827.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family: 'Inter';font-style: normal;font-weight: 400;font-display: swap;src: url(assets/fonts/3195953014.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026}@font-face{font-family: 'Inter';font-style: normal;font-weight: 600;font-display: swap;src: url(assets/fonts/3195953014.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026}@font-face{font-family: 'Inter';font-style: normal;font-weight: 700;font-display: swap;src: url(assets/fonts/3195953014.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026}@font-face{font-family: 'Space Grotesk';font-style: normal;font-weight: 400;font-display: swap;src: url(assets/fonts/202dfbb827.woff2) format('woff2');unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026}:root{color-scheme:light dark;--red:#e85d04;--red2:#b34700;--teal:#0aa3a3;--sun:#ffd60a;--onteal:#0a0f22;--deep:#0a0f22;--bg:light-dark(#f7f9ff,#090d1a);--card:light-dark(#ffffff,color-mix(in srgb,#090d1a 80%,#fff 8%));--ink:light-dark(#0a0f22,#f3efea);--soft:light-dark(#55505a,#c4bdb8);--line:light-dark(color-mix(in srgb,#e85d04 14%,#fff),#33303a)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}h1,h2,h3{font-family:"Space Grotesk","Inter",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em;font-weight:400}h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px;line-height:1.2}p{margin:0 0 1em;max-width:68ch}a{color:inherit}img,svg{max-width:100%;height:auto;display:block}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}header.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}header.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}.logo{font-family:"Space Grotesk",sans-serif;font-size:22px;text-decoration:none;letter-spacing:.01em}.logo span{color:var(--sun)}nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav.main a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}nav.main a:hover,nav.main a[aria-current]{background:var(--red2)}a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.hero{background:var(--red);color:#fff;padding:32px 0 0}.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:end}.hero p{font-size:19px;color:color-mix(in srgb,#fff 88%,var(--red))}.hero .art{border-radius:20px 20px 0 0;overflow:hidden}.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 32px}.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 16px "Inter",sans-serif}.btn.sun{background:var(--sun);color:var(--deep)}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}.btn.teal{background:var(--teal);color:var(--onteal)}.band{padding:56px 0}.band.teal{background:var(--teal);color:var(--onteal)}.band.dark{background:var(--deep);color:#f6ece6}.lede{font-size:19px;color:var(--soft)}.band.teal .lede,.band.dark .lede{color:inherit;opacity:.9}.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}.card .tag{font-size:13px;font-weight:700;color:var(--red)}:root[data-theme=dark] .card .tag{color:var(--sun)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .tag{color:var(--sun)}}.card a.more{margin-top:auto;font-weight:700}.pg{display:flex;gap:14px;align-items:center}.pg .dot{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk";color:#fff}.old .dot{background:var(--red)}.new .dot{background:var(--teal)}.soon{color:var(--soft);font-size:14px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;align-items:center}.quiz,.poll{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;border:1px solid var(--line)}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.opts button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px "Inter",sans-serif;cursor:pointer}.opts button:hover{border-color:var(--teal)}.opts button.right{background:var(--teal);color:var(--onteal);border-color:var(--teal)}.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}.meter{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 14px}.meter i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:8px 0}.bar .t{height:22px;border-radius:6px;background:var(--line);overflow:hidden}.bar .t i{display:block;height:100%}.note{font-size:14px;color:var(--soft)}article.story{max-width:760px;margin:0 auto;padding:40px 20px}article.story h1{font-size:clamp(32px,5vw,48px)}.kicker{font-weight:700;color:var(--red)}.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.toc a{padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-weight:600}footer{background:var(--deep);color:#e9dcd6;padding:40px 0;font-size:15px}footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}footer a{color:#fff}@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav.main{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}nav.main a{flex:none}.opts{grid-template-columns:minmax(0,1fr)}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.share{margin-top:28px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.share .btn{min-height:44px;padding:0 16px;font-size:15px}.fld{display:grid;gap:6px;margin-bottom:14px;font-weight:600}.fld input,.fld textarea{font:16px "Inter",sans-serif;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}.fld input:focus,.fld textarea:focus{border-color:var(--teal);outline:none}.tips{padding-left:20px}.tips li{margin-bottom:6px}article.story svg{margin:8px 0 18px}.card .tag,.kicker{color:var(--red)}:root[data-theme=dark] .card .tag,:root[data-theme=dark] .kicker{color:var(--sun)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .tag,:root:not([data-theme=light]) .kicker{color:var(--sun)}}@media (max-width:760px){header.top{position:static}header.top .wrap{gap:4px 16px;padding-top:8px}html{scroll-padding-top:0}}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 15px/1 inherit;cursor:pointer;min-height:40px}.chip:hover{border-color:var(--teal)}.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}.story-card{position:relative;transition:transform .18s ease,box-shadow .18s ease}.story-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px color-mix(in srgb,var(--deep) 18%,transparent)}.story-card h3 a{color:inherit;text-decoration:none}.stretch::after{content:"";position:absolute;inset:0;border-radius:16px}.story-card:focus-within{outline:3px solid var(--teal);outline-offset:3px}.story-card[hidden]{display:none}.bars{display:grid;gap:10px;margin:6px 0 10px}.bar{display:grid;gap:4px}.bar span{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.bar i{display:block;height:12px;border-radius:6px;background:color-mix(in srgb,var(--teal) 18%,var(--bg));overflow:hidden}.bar i b{display:block;height:100%;width:0;background:var(--teal);border-radius:6px;transition:width .6s ease}.bar.me span{color:var(--teal)}@media (prefers-reduced-motion:reduce){.story-card,.bar i b{transition:none}.story-card:hover{transform:none}}.photo{margin:18px 0}.photo img{width:100%;height:auto;border-radius:14px;display:block}.photo figcaption{font-size:13px;color:var(--soft);margin-top:6px}.photo.thumb{margin:0}.photo.thumb figcaption{font-size:12px;position:relative;z-index:1}.photo.thumb img{aspect-ratio:12/5;object-fit:cover}.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--sun);color:var(--deep);padding:10px 14px;border-radius:8px;font-weight:700}.skip:focus{left:8px}.ai-badge{display:inline-block;background:#2a1a0d;color:#ffb37a;border:1px solid #6b3a12;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}.vote-btn{min-height:52px}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Pixel <span>Motors</span></a>
+<nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="stories.html">Designs</a><a href="poll.html">Vote</a><a href="about.html">About</a><a href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Facebook</a></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><div>
+<span class="ai-badge">AI-generated fan concepts — not real cars</span>
 <h1>Which design should we make next?</h1>
-<p>Pixel Motors posts only AI-made car designs and concepts. Pick your favourite below — the winner becomes our next design on the Facebook Page. One vote per visitor, and you can switch your vote any time.</p>
-</section>
-<section class="grid" id="grid" aria-live="polite"></section>
-<section class="top" id="top" hidden><h2>Top picks so far</h2><ol id="topList"></ol></section>
-</main>
-<footer>
-<p><strong>Pixel Motors</strong> · AI car designs, made with AI.</p>
-<p>Every design on this site is AI-generated. These are fan concepts, not real cars, and are not affiliated with any car brand. No official brand logos are used.</p>
-<p><a href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Pixel Motors on Facebook</a></p>
-</footer>
-<dialog id="dlg"><button class="close" onclick="dlg.close()" aria-label="Close">×</button><img id="dlgImg" alt=""><div class="body"><div class="tag" id="dlgTag"></div><h2 id="dlgTitle"></h2><p class="story" id="dlgStory"></p><p class="ai">AI-generated — fan concept, not a real car. No official logos.</p><button class="vote" id="dlgVote">Make this next</button></div></dialog>
-<script>
-const DESIGNS=[
-{id:"suv-2050",title:"The 2050 Sports SUV",tag:"Future SUV",img:"images/suv-2050.webp",story:"What if a sports car brand built an SUV in 2050? Low, wide and electric, with a light bar instead of a grille."},
-{id:"muscle-2035",title:"Muscle, Reborn Electric",tag:"Classic Reborn",img:"images/muscle-2035.webp",story:"A 1960s muscle car brought back for 2035 — chrome and round headlights outside, silent electric power inside."},
-{id:"city-pickup",title:"The Tiny City Pickup",tag:"City Concept",img:"images/city-pickup.webp",story:"What if your city car could also carry everything? A small 2040 pickup made for tight streets and big weekends."},
-{id:"limo-2050",title:"The 2050 Golden Limo",tag:"Luxury Concept",img:"images/limo-2050.webp",story:"Old-school limousine drama, reimagined for 2050 — long, black and gold, with a glowing lounge inside."},
-{id:"night-drive",title:"Night Drive Classic",tag:"AI Video Still",img:"images/night-drive.webp",story:"From our AI night-drive video: a classic car, empty road and streetlights. Should the next design be a full night-drive series?"}
-];
-let counts={},yourPick=null,voted=false;
-const grid=document.getElementById('grid');
-function render(){
- grid.innerHTML=DESIGNS.map(d=>`<article class="card">
-  <img src="${d.img}" alt="AI-generated concept: ${d.title}" loading="lazy" onclick="openDlg('${d.id}')">
-  <div class="body"><div class="tag">${d.tag}</div><h2>${d.title}</h2><p class="story">${d.story}</p>
-  <div class="ai">AI-generated · Fan concept · Not a real car</div>
-  <button class="vote ${yourPick===d.id?'pick':''}" onclick="vote('${d.id}')">${yourPick===d.id?'✓ Your pick':(yourPick?'Switch my vote':'Make this next')}</button>
-  <div class="count">${voted?((counts[d.id]||0)+' vote'+((counts[d.id]||0)===1?'':'s')):''}</div></div></article>`).join('');
- const top=[...DESIGNS].sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0)).slice(0,3);
- document.getElementById('top').hidden=!voted;
- document.getElementById('topList').innerHTML=top.map(d=>`<li>${d.title} — ${counts[d.id]||0} votes</li>`).join('');
-}
-let current=null;
-function openDlg(id){current=DESIGNS.find(d=>d.id===id);dlgImg.src=current.img;dlgImg.alt='AI-generated concept: '+current.title;dlgTag.textContent=current.tag;dlgTitle.textContent=current.title;dlgStory.textContent=current.story;dlgVote.textContent=yourPick===id?'✓ Your pick':'Make this next';dlg.showModal();}
-dlgVote.onclick=()=>{if(current){vote(current.id);dlg.close();}};
-async function load(){try{const r=await fetch('/api/results');if(r.ok){const j=await r.json();counts=j.counts||{};yourPick=j.yourPick||null;voted=!!yourPick;}}catch(e){}render();}
-async function vote(id){
- document.querySelectorAll('button.vote').forEach(b=>b.disabled=true);
- try{const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({designId:id})});
-  if(!r.ok)throw new Error('vote failed');const j=await r.json();counts=j.counts||{};yourPick=j.yourPick;voted=true;
- }catch(e){alert('Vote save nahi hua, dobara try karo.');}
- render();
-}
-render();load();
-</script>
-</body>
-</html>
+<p>Pixel Motors posts only AI-made car designs and concepts. See the designs, then vote — one vote per visitor.</p>
+<div class="btns"><a class="btn sun" href="poll.html">Vote now</a><a class="btn ghost" href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Follow on Facebook</a></div>
+</div><div class="art"><img src="images/suv-2050.webp" alt="AI-generated fan concept: The 2050 Sports SUV"></div></div></section>
+<section class="band"><div class="wrap"><h2>Latest AI designs</h2>
+<p class="lede">Each design is AI-generated, with a short story. No official brand logos — these are fan concepts, not real cars.</p>
+<div class="grid"><article class="card story-card"><figure class="photo thumb"><img src="images/suv-2050.webp" alt="AI-generated fan concept: The 2050 Sports SUV" loading="lazy"></figure>
+<div class="tag">Future SUV</div><h3>The 2050 Sports SUV</h3><p>What if a sports car brand built an SUV in 2050? Low, wide and electric, with a light bar instead of a grille.</p>
+<p><span class="ai-badge">AI-generated · Fan concept</span></p>
+<a class="more" href="poll.html">Vote for this design</a></article><article class="card story-card"><figure class="photo thumb"><img src="images/muscle-2035.webp" alt="AI-generated fan concept: Muscle, Reborn Electric" loading="lazy"></figure>
+<div class="tag">Classic Reborn</div><h3>Muscle, Reborn Electric</h3><p>A 1960s muscle car brought back for 2035 — chrome and round headlights outside, silent electric power inside.</p>
+<p><span class="ai-badge">AI-generated · Fan concept</span></p>
+<a class="more" href="poll.html">Vote for this design</a></article><article class="card story-card"><figure class="photo thumb"><img src="images/city-pickup.webp" alt="AI-generated fan concept: The Tiny City Pickup" loading="lazy"></figure>
+<div class="tag">City Concept</div><h3>The Tiny City Pickup</h3><p>What if your city car could also carry everything? A small 2040 pickup made for tight streets and big weekends.</p>
+<p><span class="ai-badge">AI-generated · Fan concept</span></p>
+<a class="more" href="poll.html">Vote for this design</a></article><article class="card story-card"><figure class="photo thumb"><img src="images/limo-2050.webp" alt="AI-generated fan concept: The 2050 Golden Limo" loading="lazy"></figure>
+<div class="tag">Luxury Concept</div><h3>The 2050 Golden Limo</h3><p>Old-school limousine drama, reimagined for 2050 — long, black and gold, with a glowing lounge inside.</p>
+<p><span class="ai-badge">AI-generated · Fan concept</span></p>
+<a class="more" href="poll.html">Vote for this design</a></article><article class="card story-card"><figure class="photo thumb"><img src="images/night-drive.webp" alt="AI-generated fan concept: Night Drive Classic" loading="lazy"></figure>
+<div class="tag">AI Video Still</div><h3>Night Drive Classic</h3><p>From our AI night-drive video: a classic car, empty road and streetlights. Should the next design be a full night-drive series?</p>
+<p><span class="ai-badge">AI-generated · Fan concept</span></p>
+<a class="more" href="poll.html">Vote for this design</a></article></div></div></section></main>
+<footer><div class="wrap">
+<div><strong>Pixel Motors</strong><br>AI car designs and concepts, posted on our Facebook Page.</div>
+<div><strong>Explore</strong><br><a href="index.html">Home</a><br><a href="stories.html">Designs</a><br><a href="poll.html">Vote</a><br><a href="about.html">About</a></div>
+<div><strong>Note</strong><br>Every design here is AI-generated. These are fan concepts, not real cars, and are not affiliated with any car brand. No official brand logos are used.<br><a href="https://www.facebook.com/search/pages?q=Pixel%20Motors" rel="noopener">Pixel Motors on Facebook</a></div>
+</div></footer>
+<script src="assets/app.js" defer></script></body></html>
